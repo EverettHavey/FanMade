@@ -1,0 +1,125 @@
+body {
+    background-color: #121212;
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: #212121;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00a2ff;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00a2ff;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.navbar li {
+    margin-left: 20px;
+}
+
+.navbar a {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.content {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 50px 0;
+    background-color: #212121;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #333;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    color: #00a2ff;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.cta-button {
+    background-color: #00a2ff;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.games-section {
+    margin-top: 40px;
+}
+
+.games-section h2 {
+    font-size: 36px;
+    color: #f0f0f0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    background-color: #212121;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.game-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.game-card h3 {
+    font-size: 20px;
+    margin: 10px 0 5px;
+}
+
+.game-card p {
+    color: #aaa;
+    margin: 0;
+}
+
+.footer {
+    background-color: #212121;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 2px solid #00a2ff;
+}

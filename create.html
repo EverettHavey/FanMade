@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox-like - Create</title>
+    <style>
+        /* Base Styles & Typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #121212;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #212121;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #00a2ff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00a2ff;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .navbar a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .navbar a:hover,
+        .navbar a.active {
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Main Content - Create Form */
+        .create-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .create-card {
+            background-color: #2a2a2a;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .create-card h1 {
+            font-size: 2rem;
+            color: #00a2ff;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #333;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00a2ff;
+            box-shadow: 0 0 5px rgba(0, 162, 255, 0.5);
+        }
+
+        .create-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #00a2ff;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .create-button:hover {
+            background-color: #007bb5;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #212121;
+            border-top: 2px solid #00a2ff;
+        }
+
+        /* Custom Message Box */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .message-box.show {
+            display: block;
+        }
+
+        .message-box button {
+            margin-top: 15px;
+            padding: 8px 16px;
+            background-color: #00a2ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .message-box button:hover {
+            background-color: #007bb5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Roblox-like</div>
+        <nav>
+            <ul>
+                <li><a href="#" data-page="games">Games</a></li>
+                <li><a href="#" data-page="avatar-shop">Avatar Shop</a></li>
+                <li><a href="#" data-page="create" class="active">Create</a></li>
+                <li><a href="#" data-page="login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content for Create -->
+    <main class="create-section container">
+        <div class="create-card">
+            <h1>Create Your Own Project</h1>
+            <form id="createForm">
+                <div class="form-group">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" name="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Project Description</label>
+                    <textarea id="project-description" name="projectDescription" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-image">Project Image URL</label>
+                    <input type="url" id="project-image" name="projectImage" required>
+                </div>
+                <button type="submit" class="create-button">Publish Project</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Custom Message Box HTML -->
+    <div id="messageBox" class="message-box">
+        <p id="messageText"></p>
+        <button onclick="document.getElementById('messageBox').classList.remove('show');">OK</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Roblox-like. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Wait for the DOM to be fully loaded before running the script
+        document.addEventListener('DOMContentLoaded', () => {
+            const createForm = document.getElementById('createForm');
+            const messageBox = document.getElementById('messageBox');
+            const messageText = document.getElementById('messageText');
+
+            /**
+             * Shows a custom message box with the given text.
+             * @param {string} message - The message to display.
+             */
+            function showMessageBox(message) {
+                messageText.textContent = message;
+                messageBox.classList.add('show');
+            }
+
+            // Handle form submission
+            createForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                const projectName = document.getElementById('project-name').value;
+                const projectDescription = document.getElementById('project-description').value;
+                const projectImage = document.getElementById('project-image').value;
+
+                // Simple validation and simulation
+                if (projectName && projectDescription && projectImage) {
+                    showMessageBox(`Simulating publishing project "${projectName}"...`);
+                    // In a real application, you would send this data to a server
+                } else {
+                    showMessageBox("Please fill out all fields.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
